@@ -1555,3 +1555,78 @@ nav[aria-label="breadcrumb"] {
   }
 }
 
+/*---------------------------------------
+  RESPONSIVE FIXES (OVERFLOW & SCROLL)              
+-----------------------------------------*/
+
+/*---------------------------------------
+  RESPONSIVE FIXES (OVERFLOW & SCROLL)              
+-----------------------------------------*/
+
+/* 1. Force the root containers to respect the viewport width */
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* 2. Fix the Navbar/Header push */
+.navbar {
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.navbar-brand {
+    margin-right: 0;
+    max-width: 80%; /* Prevents logo text from pushing out toggle button */
+}
+
+/* 3. Fix Job Listings and Custom Blocks (The most likely culprits) */
+.job-thumb, 
+.custom-block, 
+.custom-text-block, 
+.hero-form {
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 20px !important; /* Reduces large 50px-60px paddings on mobile */
+    padding-right: 20px !important;
+    width: auto !important;
+}
+
+/* 4. Fix Flexbox items that refuse to shrink */
+.job-body, 
+.job-location, 
+.job-date, 
+.job-price {
+    min-width: unset !important; /* Removes those fixed 175px/155px widths */
+    width: 100%;
+    margin-right: 0 !important;
+}
+
+.job-thumb .d-flex {
+    flex-wrap: wrap; /* Forces price/date to wrap below title on tiny screens */
+}
+
+/* 5. Fix the Footer layout */
+.site-footer-bottom .container .row {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.footer-menu {
+    justify-content: center !important; /* Centers links on mobile */
+    padding-top: 15px;
+}
+
+/* 6. Fix for very small devices (under 350px) */
+@media screen and (max-width: 350px) {
+    :root {
+        --h1-font-size: 32px;
+        --h2-font-size: 24px;
+    }
+    
+    .logo-text {
+        font-size: 18px;
+    }
+}
